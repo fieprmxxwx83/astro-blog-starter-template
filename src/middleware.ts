@@ -1,7 +1,7 @@
 import { defineMiddleware } from "astro:middleware";
 
 const GOOGLE_TAG_GATEWAY_HOST = "GTM-NM69KCDP.fps.goog";
-const GOOGLE_TAG_GATEWAY_PREFIX = "//klg6";
+const GOOGLE_TAG_GATEWAY_PREFIXES = ["/klg6"];
 
 type CloudflareRequest = Request & {
 	cf?: {
@@ -37,9 +37,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
 });
 
 function isGoogleTagGatewayPath(pathname: string) {
-	return (
-		pathname === GOOGLE_TAG_GATEWAY_PREFIX ||
-		pathname.startsWith(`${GOOGLE_TAG_GATEWAY_PREFIX}/`)
+	return GOOGLE_TAG_GATEWAY_PREFIXES.some(
+		(prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
 	);
 }
 
